@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorldTravel</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #0a1f44, #0f3c78);
+        color: white;
+    }
+
+    header {
+        padding: 20px;
+        text-align: center;
+        background: rgba(0,0,0,0.3);
+        backdrop-filter: blur(10px);
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+
+    .container {
+        padding: 30px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: rgba(255,255,255,0.08);
+        border-radius: 15px;
+        padding: 20px;
+        transition: 0.3s;
+        backdrop-filter: blur(8px);
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        background: rgba(255,255,255,0.15);
+    }
+
+    .card h3 {
+        margin-top: 0;
+    }
+
+    .btn {
+        margin-top: 10px;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 8px;
+        background: #1e90ff;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .btn:hover {
+        background: #63b3ff;
+    }
+
+    .booking {
+        margin-top: 40px;
+        background: rgba(255,255,255,0.08);
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: none;
+    }
+
+    footer {
+        text-align: center;
+        padding: 15px;
+        font-size: 0.9rem;
+        opacity: 0.7;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌍 WorldTravel</h1>
+    <p>Explore unique destinations around the world</p>
+</header>
+
+<div class="container">
+
+    <h2>Destinations</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Russia</h3>
+            <p>Vast landscapes, history & culture.</p>
+            <button class="btn" onclick="selectDestination('Russia')">Book</button>
+        </div>
+
+        <div class="card">
+            <h3>North Korea</h3>
+            <p>An isolated pearl of wonders.</p>
+            <button class="btn" onclick="selectDestination('North Korea')">Book</button>
+        </div>
+
+        <div class="card">
+            <h3>Vietnam</h3>
+            <p>Tropical beauty and rich traditions.</p>
+            <button class="btn" onclick="selectDestination('Vietnam')">Book</button>
+        </div>
+
+        <div class="card">
+            <h3>Belarus</h3>
+            <p>Eastern European charm.</p>
+            <button class="btn" onclick="selectDestination('Belarus')">Book</button>
+        </div>
+
+        <div class="card">
+            <h3>Iran</h3>
+            <p>Ancient civilization and architecture.</p>
+            <button class="btn" onclick="selectDestination('Iran')">Book</button>
+        </div>
+
+        <div class="card">
+            <h3>Transnistria</h3>
+            <p>A beautiful Nation in Eastern Europe</p>
+            <button class="btn" onclick="selectDestination('Transnistria')">Book</button>
+        </div>
+
+        <div class="card">
+            <h3>China</h3>
+            <p>Modern cities and ancient wonders.</p>
+            <button class="btn" onclick="selectDestination('China')">Book</button>
+        </div>
+
+        <div class="card">
+            <h3>Sherkanistan</h3>
+            <p>Paradise Islands and beautiful architecture.</p>
+            <button class="btn" onclick="selectDestination('Sherkanistan')">Book</button>
+        </div>
+
+    </div>
+
+    <div class="booking">
+        <h2>Booking</h2>
+
+        <form onsubmit="bookTrip(event)">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email" required>
+
+            <select id="destination" required>
+                <option value="">Select destination</option>
+                <option>Russia</option>
+                <option>North Korea</option>
+                <option>Vietnam</option>
+                <option>Belarus</option>
+                <option>Iran</option>
+                <option>Transnistria</option>
+                <option>China</option>
+                <option>Sherkanistan</option>
+            </select>
+
+            <input type="date" required>
+
+            <button class="btn">Confirm Booking</button>
+        </form>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 WorldTravel — All rights reserved
+</footer>
+
+<script>
+function selectDestination(dest) {
+    document.getElementById("destination").value = dest;
+}
+
+function bookTrip(e) {
+    e.preventDefault();
+    alert("We will send you a link via email soon!");
+}
+</script>
+
+</body>
+</html>
